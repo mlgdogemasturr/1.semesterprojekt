@@ -34,7 +34,7 @@ class Space : Node   // Space arver fra Node, så et rum kan forbindes med andre
     }
     
     // Sidste rum har ingen udgange
-    public bool IsFinal() { return edges.Count == 0; }
+    public bool IsFinal() { return GetEdges().Count == 0; }
     
     public void PrintLoot()
     {
@@ -47,7 +47,7 @@ class Space : Node   // Space arver fra Node, så et rum kan forbindes med andre
     // Skrives, når spilleren træder ind i rummet
     public void Welcome()
     {
-        Console.WriteLine("\nDu er nu i: " + name);
+        Console.WriteLine("\nDu er nu i: " + GetName());
         if (HasLivingMonster())
         {
             Console.WriteLine($"\nDu ser {monster!.GetName()} nærme sig!");   // ! = "jeg ved, den ikke er null her"

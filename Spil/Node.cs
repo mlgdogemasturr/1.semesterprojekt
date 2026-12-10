@@ -2,8 +2,8 @@ namespace trash;
 
 class Node
 {
-    public string name;   // NU PUBLIC? protected: synligt i Node og klasser, der arver fra Node (fx Space)
-    public Dictionary<string, Node> edges = new Dictionary<string, Node>();  // Retning → næste rum
+    private string name;   // NU PUBLIC? protected: synligt i Node og klasser, der arver fra Node (fx Space)
+    private Dictionary<string, Node> edges = new Dictionary<string, Node>();  // Retning → næste rum
 
     public Dictionary<string, Node> GetEdges()
     {
