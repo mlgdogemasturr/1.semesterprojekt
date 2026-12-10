@@ -56,26 +56,10 @@ class Space : Node   // Space arver fra Node, så et rum kan forbindes med andre
 
         PrintLoot();
         if (!IsFinal())
-
         {
-
-        ShowExits();
-        /*
-        Console.WriteLine("\nUdgang:");
-        foreach (string exit in edges.Keys)       // edges.Keys = alle retninger ("door", "north" ...)
-            Console.WriteLine(" - " + exit);
-            */
+            ShowExits();
         }
     }    
-
-    /*
-    public static void PleaseShowExits()
-    {
-        ShowExits(); //????
-    }
-    */
-
-
     // Overskriver Node's metode, så den returnerer et Space i stedet for en Node
     public override Space? FollowEdge(string direction)
     {
