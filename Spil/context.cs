@@ -95,7 +95,7 @@ class Context
         monster.PrintParts();
         if (defeated)                            // Rigtigt materiale? (true = delen er gjort af med)
         {
-            if (monster.IsDefeated())                       // Var det den sidste del på monsteret?
+            if (monster.GetIsDefeated())                       // Var det den sidste del på monsteret?
             {
                 Console.WriteLine("\nMonster fjernet! Godt arbejde.");
                 if (current.IsFinal())                      // Er det sidste rum? Så er spillet vundet

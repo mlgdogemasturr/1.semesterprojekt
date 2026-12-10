@@ -15,7 +15,7 @@ class MonsterPart
     }
 
     public string GetName() { return name; }           // Getter: lader andre klasser læse navnet
-    public bool IsDefeated() { return isDefeated; }    // Getter: er delen besejret?
+    public bool GetIsDefeated() { return isDefeated; }    // Getter: er delen besejret?
     public void Reset() { isDefeated = false; }        // Gør delen "levende" igen (bruges ved genstart af level)
     
     // Forsøger at besejre delen med et våben. Returnerer true hvis det lykkedes

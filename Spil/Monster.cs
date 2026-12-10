@@ -16,9 +16,9 @@ class Monster
     public void AddMonsterPart(MonsterPart part) { parts.Add(part); }
 
     // Monsteret er klaret, når ALLE dele er klaret
-    public bool IsDefeated()
+    public bool GetIsDefeated()
     {
-        return parts.All(p => p.IsDefeated());   // All(...) giver true, hvis betingelsen gælder for hver del
+        return parts.All(p => p.GetIsDefeated());   // All(...) giver true, hvis betingelsen gælder for hver del
     }
 
     // Henter en del ud fra spillerens nummer (1, 2, 3 ...). ? efter typen betyder "kan være null"
