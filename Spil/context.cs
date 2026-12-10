@@ -12,7 +12,7 @@ class Context
     public Context(Space node)                                // node = startrummet, som Game sender ind
     {
         current = node;                                       // Husk startrummet som "nuværende rum"
-        inventory.AddWeapon(new Weapon("Metalbat", "metal")); // Spilleren starter med et våben
+        inventory.AddWeapon(new Weapon("Metalbattet", "metal")); // Spilleren starter med et våben
     }
 
     // ---------- Getters: lader andre klasser læse felterne uden at ændre dem ----------
@@ -101,7 +101,7 @@ class Context
                 if (current.IsFinal())                      // Er det sidste rum? Så er spillet vundet
                 {
                     Console.WriteLine("\nSpillet er færdigt, du har vundet!🎉 Tak fordi du har håndteret al affaldet!😊");
-                    Console.WriteLine($"Du endte med {player.GetDeathCounter()} antal døde. ");
+                    Console.WriteLine($"Du døde {player.GetDeathCounter()} gange. ");
                     if (player.GetDeathCounter() < 6)
                     {
                         Console.WriteLine("Godt arbejde!");
@@ -139,6 +139,7 @@ class Context
         player.Respawn();                    // Fyld liv op til 3 og tæl dødstælleren op
         current.GetMonster()?.Reset();       // ?. = kun kald Reset(), hvis monsteret ikke er null. Gør alle dele levende igen
         Console.WriteLine($"\nDu døde. Dødsfald i alt: {player.GetDeathCounter()}");
+        Console.WriteLine("\nMenneskehedens bønner er hørt - du prøver igen!");
         current.Welcome();                   // Vis rummet igen, som da du kom ind
     }
 
