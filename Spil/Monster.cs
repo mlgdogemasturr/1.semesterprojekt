@@ -16,7 +16,7 @@ class Monster
     public void AddMonsterPart(MonsterPart part) { parts.Add(part); }
 
     // Monsteret er klaret, når ALLE dele er klaret
-    public bool GetIsDefeated()
+    public bool Defeat()
     {
         return parts.All(p => p.GetIsDefeated());   // All(...) giver true, hvis betingelsen gælder for hver del
     }
