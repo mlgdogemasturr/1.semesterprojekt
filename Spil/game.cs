@@ -15,7 +15,7 @@ class Game {
       Console.WriteLine("\nGå videre med: gå <udgang>");
       Console.WriteLine("\nAngrib med: angrib <monsterdel-nr> <våben-nr>");
     
-    context.GetCurrent().Welcome();
+    context.GetCurrent().Welcome(); 
 
     context.GetInventory().PrintInventory();         // Vis inventory til start
     
@@ -30,23 +30,23 @@ class Game {
       string[] parameters = GetParameters(elements);
       
       switch (command) {
-        case "afslut":
+        case "afslut":                              //Begge disse afslutter spillet
         case "farvel":
             Console.WriteLine("\nSpillet er ovre! Vi håber du vil spille videre en anden gang.");
             Console.WriteLine($"Du endte med {player.GetDeathCounter()} antal døde. ");
             context.MakeDone();
             break;
       
-        case "gå":
+        case "gå":                                      //Går videre til næste level
             if (parameters.Length != 2) 
             {
                 Console.WriteLine("\nJeg ved ikke hvor det er 🤔"); 
-                break;                                   // ÆNDRET: var "return;"
+                break;                                   
             }
             context.Transition($"{parameters[0]} {parameters[1]}");
                 break;
       
-        case "saml":
+        case "saml":                                    //Samler item op 
           if (parameters[0] == "op")
           {
             context.PickUp();
@@ -59,11 +59,11 @@ class Game {
           }
           break;
           
-        case "angrib":                               // NY
+        case "angrib":                               // Angriber MonsterPart
           context.Attack(parameters);
           break;
       
-        case "inventar":                            // NY
+        case "inventar":                            // Viser inventar
           context.GetInventory().PrintInventory();
           break;
       

@@ -2,7 +2,7 @@ namespace trash;
 
 class Node
 {
-    private string name;   // NU PUBLIC? protected: synligt i Node og klasser, der arver fra Node (fx Space)
+    private string name;   // Synligt i Node og klasser, der arver fra Node (fx Space)
     private Dictionary<string, Node> edges = new Dictionary<string, Node>();  // Retning → næste rum
 
     public Dictionary<string, Node> GetEdges()
@@ -14,10 +14,10 @@ class Node
 
     public String GetName() { return name; }
 
-    // Opretter en forbindelse, fx AddEdge("door", level1)
+    // Opretter en forbindelse, fx AddEdge("gennem dør", level1)
     public void AddEdge(string name, Node node) { edges.Add(name, node); }
 
-    // Følger en forbindelse. NYT: returnerer null i stedet for at crashe, hvis retningen ikke findes
+    // Følger en forbindelse. Returnerer null i stedet for at crashe, hvis retningen ikke findes
     public virtual Node? FollowEdge(string direction)
     {
         // TryGetValue slår op i dictionary'en. Giver true og leverer værdien i "next", hvis nøglen findes
@@ -27,7 +27,7 @@ class Node
     public void ShowExits()             //Skriver udgange-beskeden
     {
         Console.WriteLine("\nUdgang:");
-        foreach (string exit in edges.Keys)       // edges.Keys = alle retninger ("door", "north" ...)
+        foreach (string exit in edges.Keys)       // edges.Keys = alle retninger ("under vandfaldet" ...)
         {    
             Console.WriteLine(" - " + exit);
         }

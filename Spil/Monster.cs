@@ -21,7 +21,7 @@ class Monster
         return parts.All(p => p.GetIsDefeated());   // All(...) giver true, hvis betingelsen gælder for hver del
     }
 
-    // Henter en del ud fra spillerens nummer (1, 2, 3 ...). ? efter typen betyder "kan være null"
+    // Henter en del ud fra spillerens nummer (1, 2, 3 ...). Og: "?" efter typen betyder "kan være null"
     public MonsterPart? GetPart(int index)
     {
         if (index < 1 || index > parts.Count) return null;   // Ugyldigt nummer: returnér null

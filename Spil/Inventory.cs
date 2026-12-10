@@ -2,7 +2,7 @@ namespace trash;
 
 class Inventory
 {
-    private List<Weapon> weapons = new List<Weapon>();   // Spillerens våben (starter tom)
+    private List<Weapon> weapons = new List<Weapon>();   // Spillerens våben (starter tom, men får med det samme "metalbattet")
 
     public void AddWeapon(Weapon w) { weapons.Add(w); }  // Tilføj et våben til listen
 
@@ -16,7 +16,6 @@ class Inventory
     // Skriver inventory ud som nummereret liste
     public void PrintInventory()
     {
-        if (weapons.Count == 0) { Console.WriteLine(" (tomt)"); return; }   // Hvis tomt: skriv det og stop
         Console.WriteLine("\nDit inventar:");
         for (int i = 0; i < weapons.Count; i++)
             Console.WriteLine($" {i + 1}. {weapons[i]}");
