@@ -15,7 +15,7 @@ class Space : Node   // Space arver fra Node, så et rum kan forbindes med andre
     // Er der et monster, som stadig er i live?
     public bool HasLivingMonster()
     {
-        return monster != null && !monster.GetIsDefeated();   // && stopper tidligt, hvis monster er null
+        return monster != null && !monster.Defeat();   // && stopper tidligt, hvis monster er null
     }
 
     // Loot er kun tilgængeligt, når monsteret er klaret, og der ligger noget
